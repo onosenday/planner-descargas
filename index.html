@@ -210,8 +210,9 @@
     <li>
       <h3>Descarga y abre el planner</h3>
       <p>Descarga <code>planner-windows-x86_64.exe</code> y guárdalo donde quieras (el Escritorio vale). Ábrelo con doble clic.
-        Se abre una ventana negra: <strong>no la cierres</strong>, es el planner trabajando. Al cabo de unos segundos se
-        abre solo el navegador.</p>
+        Tarda unos segundos en arrancar (no se ve nada mientras tanto) y después se abre solo el navegador con la página
+        del planner. Para cerrarlo, cierra ese navegador o pulsa <em>Cerrar el planner</em> arriba en la página: lo
+        que esté calculando se guarda.</p>
       <div class="aviso"><strong>Si Windows te avisa.</strong> Es normal la primera vez, porque el programa no está
         firmado. Si el navegador dice que el archivo «no se descarga habitualmente», elige <em>Conservar</em>. Si sale
         «Windows protegió su PC», pulsa <em>Más información</em> y luego <em>Ejecutar de todas formas</em>.</div>
@@ -288,9 +289,9 @@
   <h2>Problemas frecuentes</h2>
 
   <details>
-    <summary>He cerrado la ventana negra y la página dice «Se ha perdido la conexión con el planner»</summary>
-    <p>La ventana negra es el planner. Si se cierra, la página se queda sin él. Vuelve a abrir el <code>.exe</code> y
-      recarga la página: los cálculos están guardados y continúa donde estaba.</p>
+    <summary>La página dice «Se ha perdido la conexión con el planner»</summary>
+    <p>El planner se ha cerrado (por ejemplo, al cerrar su navegador). Vuelve a abrir el <code>.exe</code> y recarga la
+      página: los cálculos están guardados y continúa donde estaba.</p>
   </details>
 
   <details>
@@ -304,7 +305,7 @@
     <summary>Dice que el navegador no ha arrancado con el puerto de depuración</summary>
     <ol>
       <li>Cierra todas las ventanas del navegador del planner (no tu navegador de siempre).</li>
-      <li>Cierra la ventana negra y vuelve a abrir el planner.</li>
+      <li>Pulsa <em>Cerrar el planner</em> en la página y vuelve a abrirlo.</li>
       <li>Si sigue igual, pulsa <em>Abrir el navegador</em> en la página, o copia el comando que aparece debajo, pégalo
         en una ventana de comandos y pulsa Intro.</li>
     </ol>
@@ -320,6 +321,12 @@
     <summary>«Este cálculo ya no se puede aplicar»</summary>
     <p>Tu ciudad ha cambiado desde el cálculo, o el cálculo es de una versión anterior del planner, y seguirlo dejaría
       la ciudad en una situación imposible (por ejemplo, sin población). Pulsa <em>Leer la ciudad y calcular de nuevo</em>.</p>
+  </details>
+
+  <details>
+    <summary>Algo ha fallado y quiero pedir ayuda</summary>
+    <p>El planner apunta lo que hace en <code>%LOCALAPPDATA%\foe-planner\planner.log</code> (pega esa ruta en la barra
+      del Explorador de archivos). Manda ese archivo a quien te pasó el planner.</p>
   </details>
 
   <details>
@@ -364,7 +371,7 @@
 <section id="actualizar">
   <h2>Actualizar</h2>
   <ol>
-    <li>Cierra el planner (la ventana negra) y su navegador.</li>
+    <li>Cierra el planner (<em>Cerrar el planner</em> en la página, o cerrando su navegador).</li>
     <li>Descarga la versión nueva con el botón de arriba y sustituye el archivo anterior.</li>
     <li>Ábrelo como siempre. Tus ciudades y cálculos se conservan: no se guardan en el programa, sino en la carpeta de datos.</li>
   </ol>

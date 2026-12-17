@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planner de ciudad · Descarga y ayuda</title>
+<link rel="icon" type="image/png" href="logo.png">
 <meta name="description" content="Planner de ciudad para Forge of Empires: descarga para Windows y Linux y guía paso a paso.">
 <style>
   :root {
@@ -28,7 +29,9 @@
     background: linear-gradient(180deg, #5a2615 0%, #3a1a10 100%); border-bottom: 2px solid var(--borde);
     padding: 48px 0 40px;
   }
-  .portada h1 { margin: 0 0 6px; font-size: 2.3rem; color: var(--oro); letter-spacing: 0.01em; }
+  .marca { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; }
+  .marca img { width: 72px; height: auto; filter: drop-shadow(0 4px 8px #0009); }
+  .portada h1 { margin: 0; font-size: 2.3rem; color: var(--oro); letter-spacing: 0.01em; }
   .portada .lema { margin: 0 0 24px; font-size: 1.15rem; color: var(--suave); max-width: 640px; }
   .botones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .btn {
@@ -86,6 +89,7 @@
   footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--borde); color: var(--suave); font-size: var(--t-s); }
   @media (max-width: 600px) {
     .portada h1 { font-size: 1.8rem; }
+    .marca img { width: 56px; }
     ol.pasos > li { padding-left: 48px; }
     ol.pasos > li::before { width: 34px; height: 34px; }
   }
@@ -95,7 +99,10 @@
 
 <header class="portada">
   <div class="ancho">
-    <h1>Planner de ciudad</h1>
+    <div class="marca">
+      <img src="logo.png" width="128" height="125" alt="Logo de ForgeData: una brújula dorada">
+      <h1>Planner de ciudad</h1>
+    </div>
     <p class="lema">Calcula cómo recolocar tu ciudad de Forge of Empires para sacar el máximo bono, y te guía paso a paso
       mientras lo haces en el juego.</p>
     <div class="botones">

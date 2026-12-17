@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner de ciudad · Descarga y ayuda</title>
+<meta name="description" content="Planner de ciudad para Forge of Empires: descarga para Windows y Linux y guía paso a paso.">
+<style>
+  :root {
+    --fondo: #1d140e; --panel: #2c1f16; --borde: #6b4a2b; --texto: #f1e6d4; --suave: #c9b59a;
+    --oro: #f2b83a; --oro-osc: #c98a12; --verde: #7cc96a; --rojo: #e07a5f;
+    --pergamino: #f3e6c8; --tinta: #3a2a1c;
+    --t-s: 0.9rem; --radio: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto); line-height: 1.6;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  a { color: var(--oro); }
+  code, kbd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.92em; }
+  code { background: #00000040; padding: 0.1em 0.35em; border-radius: 4px; }
+  kbd { background: var(--pergamino); color: var(--tinta); padding: 0.05em 0.45em; border-radius: 4px; border-bottom: 2px solid #b9a27c; }
+  .ancho { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  header.portada {
+    background: linear-gradient(180deg, #5a2615 0%, #3a1a10 100%); border-bottom: 2px solid var(--borde);
+    padding: 48px 0 40px;
+  }
+  .portada h1 { margin: 0 0 6px; font-size: 2.3rem; color: var(--oro); letter-spacing: 0.01em; }
+  .portada .lema { margin: 0 0 24px; font-size: 1.15rem; color: var(--suave); max-width: 640px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 8px;
+    background: linear-gradient(180deg, var(--oro) 0%, var(--oro-osc) 100%); color: #2b1a08;
+    box-shadow: 0 3px 0 #7a4f0a; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn.secundario { background: transparent; color: var(--oro); box-shadow: none; border: 2px solid var(--oro-osc); text-transform: none; }
+  .nota { font-size: var(--t-s); color: var(--suave); margin-top: 14px; }
+
+  nav.indice { background: var(--panel); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 2; }
+  nav.indice ul { list-style: none; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 6px 22px; max-width: 980px; }
+  nav.indice a { color: var(--suave); text-decoration: none; font-size: var(--t-s); }
+  nav.indice a:hover { color: var(--oro); }
+
+  section { padding: 40px 0 8px; scroll-margin-top: 56px; }
+  @media (max-width: 600px) { section { scroll-margin-top: 96px; } }
+  h2 { color: var(--oro); font-size: 1.6rem; margin: 0 0 16px; border-bottom: 1px solid var(--borde); padding-bottom: 6px; }
+  h3 { margin: 26px 0 8px; font-size: 1.2rem; }
+
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px 18px; }
+  .tarjeta h3 { margin-top: 0; color: var(--oro); font-size: 1.05rem; }
+  .tarjeta p { margin: 0; color: var(--suave); }
+
+  ol.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; }
+  ol.pasos > li { counter-increment: paso; position: relative; padding: 4px 0 18px 58px; }
+  ol.pasos > li::before {
+    content: counter(paso); position: absolute; left: 0; top: 2px; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; color: #2b1a08; background: var(--oro);
+  }
+  ol.pasos h3 { margin: 6px 0 6px; }
+
+  figure { margin: 14px 0 6px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: var(--radio); border: 1px solid var(--borde); box-shadow: 0 6px 18px #0008; }
+  figcaption { font-size: var(--t-s); color: var(--suave); margin-top: 6px; }
+
+  .aviso { background: var(--pergamino); color: var(--tinta); border-radius: var(--radio); padding: 14px 18px; margin: 14px 0; }
+  .aviso strong { color: #7a2e12; }
+  .aviso.verde { background: #20311c; color: var(--texto); border: 1px solid #3f6b35; }
+  .aviso.verde strong { color: var(--verde); }
+
+  details { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); margin: 10px 0; padding: 0 18px; }
+  details[open] { padding-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 700; padding: 13px 0; list-style-position: outside; }
+  summary::marker { color: var(--oro); }
+  details p, details ul, details ol { margin: 6px 0; color: var(--suave); }
+  details li { margin: 3px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: var(--t-s); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  th { color: var(--oro); font-weight: 700; }
+
+  footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--borde); color: var(--suave); font-size: var(--t-s); }
+  @media (max-width: 600px) {
+    .portada h1 { font-size: 1.8rem; }
+    ol.pasos > li { padding-left: 48px; }
+    ol.pasos > li::before { width: 34px; height: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="ancho">
+    <h1>Planner de ciudad</h1>
+    <p class="lema">Calcula cómo recolocar tu ciudad de Forge of Empires para sacar el máximo bono, y te guía paso a paso
+      mientras lo haces en el juego.</p>
+    <div class="botones">
+      <a class="btn" href="https://github.com/onosenday/planner-descargas/releases/latest/download/planner-windows-x86_64.exe">Descargar para Windows</a>
+      <a class="btn secundario" href="https://github.com/onosenday/planner-descargas/releases/latest/download/planner-linux-x86_64">Linux</a>
+      <a class="btn secundario" href="https://github.com/onosenday/planner-descargas/releases/latest">Todas las versiones</a>
+    </div>
+    <p class="nota">Un solo archivo, sin instalar nada. Windows 10 u 11 de 64 bits, o Linux de 64 bits.
+      Siempre descargas la última versión.</p>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Contenido">
+  <ul>
+    <li><a href="#que-hace">Qué hace</a></li>
+    <li><a href="#antes">Antes de empezar</a></li>
+    <li><a href="#paso-a-paso">Paso a paso</a></li>
+    <li><a href="#guia">La guía</a></li>
+    <li><a href="#problemas">Problemas frecuentes</a></li>
+    <li><a href="#datos">Tus datos</a></li>
+    <li><a href="#actualizar">Actualizar</a></li>
+  </ul>
+</nav>
+
+<main class="ancho">
+
+<section id="que-hace">
+  <h2>Qué hace</h2>
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <h3>Lee tu ciudad</h3>
+      <p>Con el juego abierto en su navegador, lee tus edificios, el inventario, los kits y tus aliados. Solo escucha lo
+        que el juego ya carga: no envía nada a los servidores del juego.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Busca la mejor colocación</h3>
+      <p>Prueba miles de formas de colocar edificios, calles y Grandes edificios, y decide qué poner, qué quitar y qué
+        mejorar para ganar más bono.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Te guía en el juego</h3>
+      <p>Te da los pasos en orden y los va tachando solo cuando los haces en el juego. Nunca te deja con la población
+        en negativo a mitad de camino.</p>
+    </div>
+  </div>
+</section>
+
+<section id="antes">
+  <h2>Antes de empezar</h2>
+  <table>
+    <tr><th>Necesitas</th><th>Detalles</th></tr>
+    <tr><td>Un ordenador</td><td>Windows 10 u 11 de 64 bits, o Linux de 64 bits. Cuantos más núcleos, más rápido calcula.</td></tr>
+    <tr><td>Un navegador de la familia Chrome</td><td>Chrome, Edge (viene con Windows), Brave, Vivaldi u Opera. Firefox no sirve.
+      Si no hay ninguno, el planner descarga uno (unos 200 MB) y lo abre solo.</td></tr>
+    <tr><td>Tu cuenta del juego</td><td>La primera vez tendrás que entrar con tu usuario en el navegador del planner; después lo recuerda.</td></tr>
+    <tr><td>Tiempo</td><td>El primer cálculo suele tardar entre media hora y una hora. Puedes pararlo y seguir otro día.</td></tr>
+  </table>
+</section>
+
+<section id="paso-a-paso">
+  <h2>Paso a paso</h2>
+  <ol class="pasos">
+    <li>
+      <h3>Descarga y abre el planner</h3>
+      <p>Descarga <code>planner-windows-x86_64.exe</code> y guárdalo donde quieras (el Escritorio vale). Ábrelo con doble clic.
+        Se abre una ventana negra: <strong>no la cierres</strong>, es el planner trabajando. Al cabo de unos segundos se
+        abre solo el navegador.</p>
+      <div class="aviso"><strong>Si Windows te avisa.</strong> Es normal la primera vez, porque el programa no está
+        firmado. Si el navegador dice que el archivo «no se descarga habitualmente», elige <em>Conservar</em>. Si sale
+        «Windows protegió su PC», pulsa <em>Más información</em> y luego <em>Ejecutar de todas formas</em>.</div>
+    </li>
+    <li>
+      <h3>Prepara el navegador y el juego</h3>
+      <p>La página del planner te lleva por una lista corta. Si el navegador no se ha abierto solo, pulsa
+        <em>Abrir el navegador</em>. Después entra en el juego con tu cuenta y abre tu ciudad. La lista se va marcando sola.</p>
+      <figure>
+        <img src="capturas/preparacion.png" width="1100" height="600" loading="lazy"
+             alt="Pantalla «Antes de empezar» con los pasos Navegador preparado, Juego abierto, Mundo de la ciudad y Ciudad leída">
+        <figcaption>La primera vez: el planner comprueba el navegador, el juego, el mundo y tu ciudad.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <h3>Deja que lea tu ciudad</h3>
+      <p>Cuando te lo pida, pulsa <kbd>F5</kbd> en la ventana del juego para recargarlo. Después abre el <strong>menú de
+        aliados</strong> para que lea la lista completa. Si no tienes aliados o no quieres abrirlo, pulsa
+        <em>Seguir sin abrirlo</em>. En unos segundos descarga los datos del juego y guarda tu ciudad.</p>
+    </li>
+    <li>
+      <h3>Espera al cálculo</h3>
+      <p>Empieza solo. Verás el bono que va ganando y cuántos edificios movería, pondría y quitaría. Se para solo
+        cuando lleva 30 minutos sin encontrar nada mejor. Puedes pulsar <em>Parar</em> cuando quieras y seguir más tarde:
+        no se pierde nada.</p>
+      <figure>
+        <img src="capturas/calculo.png" width="1100" height="760" loading="lazy"
+             alt="Pantalla «Buscando la mejor ciudad» con el bono ganado, movidos, nuevos, quitados, calles y la cuenta atrás">
+        <figcaption>Mientras calcula. La cuenta atrás vuelve a 30 minutos cada vez que encuentra algo mejor.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <h3>Elige el plan</h3>
+      <p>Al terminar te propone una opción <strong>Recomendada</strong>: el mejor equilibrio entre bono y trabajo.
+        Puede haber otras, como <em>Más bono</em> (más bono, pero con más cambios). Cada una trae su plano.</p>
+      <figure>
+        <img src="capturas/elegir.png" width="1100" height="760" loading="lazy"
+             alt="Pantalla «Elige el plan» con la opción Recomendada y la opción Más bono, cada una con su bono y su plano">
+        <figcaption>Compara las opciones y marca la casilla para empezar.</figcaption>
+      </figure>
+      <div class="aviso"><strong>Elegir es definitivo.</strong> Al pulsar <em>Empezar con esta opción</em>, el plan queda
+        fijado hasta el final. Si dejas el plan a medias, la ciudad puede quedar peor que antes. Si tu ciudad ha cambiado
+        desde el cálculo, usa antes <em>Leer la ciudad y calcular de nuevo</em>.</div>
+    </li>
+    <li>
+      <h3>Sigue la guía en el juego</h3>
+      <p>Haz cada paso en el juego. El planner lo tacha solo en cuanto lo ve hecho. Te lo explicamos en el apartado siguiente.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="guia">
+  <h2>La guía</h2>
+  <p>El plan va por fases, siempre en este orden:</p>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>1. Almacenar</h3><p>Guarda en el inventario lo que sale de la ciudad. Cada paso gasta un
+      kit de almacenamiento, y la guía te dice cuántos te quedan.</p></div>
+    <div class="tarjeta"><h3>2. Recolocar</h3><p>En el <em>modo reconstrucción</em> del juego, mueve lo que cambia de
+      sitio. Los Grandes edificios se mueven siempre así.</p></div>
+    <div class="tarjeta"><h3>3. Poner y mejorar</h3><p>Pon los edificios nuevos, sube de nivel lo que toque y usa los kits
+      de era (Una más, renovación).</p></div>
+    <div class="tarjeta"><h3>4. Aliados</h3><p>Asigna cada aliado al edificio que indica la guía.</p></div>
+  </div>
+  <figure>
+    <img src="capturas/guia.png" width="1100" height="760" loading="lazy"
+         alt="Pantalla «Tu plan» con el resumen del plan, las fases y la lista de pasos con su mini plano">
+    <figcaption>Cada paso trae un mini plano: en naranja dónde está el edificio ahora y en verde dónde va.</figcaption>
+  </figure>
+  <div class="aviso verde"><strong>Consejo.</strong> Si cierras el planner o el juego a mitad del plan, no pasa nada:
+    vuelve a abrirlo, pulsa <kbd>F5</kbd> en el juego y la guía sigue donde lo dejaste.</div>
+</section>
+
+<section id="problemas">
+  <h2>Problemas frecuentes</h2>
+
+  <details>
+    <summary>He cerrado la ventana negra y la página dice «Se ha perdido la conexión con el planner»</summary>
+    <p>La ventana negra es el planner. Si se cierra, la página se queda sin él. Vuelve a abrir el <code>.exe</code> y
+      recarga la página: los cálculos están guardados y continúa donde estaba.</p>
+  </details>
+
+  <details>
+    <summary>«No se ha podido leer la ciudad… Se ha forzado la interrupción de una conexión existente»</summary>
+    <p>Ha fallado un momento la conexión al descargar los datos del juego (pasa con redes inestables, con VPN o con
+      algunos antivirus). No se ha guardado nada a medias. Pulsa <em>Volver a intentarlo</em>. Si se repite, comprueba la
+      conexión o reinicia el ordenador y prueba otra vez.</p>
+  </details>
+
+  <details>
+    <summary>Dice que el navegador no ha arrancado con el puerto de depuración</summary>
+    <ol>
+      <li>Cierra todas las ventanas del navegador del planner (no tu navegador de siempre).</li>
+      <li>Cierra la ventana negra y vuelve a abrir el planner.</li>
+      <li>Si sigue igual, pulsa <em>Abrir el navegador</em> en la página, o copia el comando que aparece debajo, pégalo
+        en una ventana de comandos y pulsa Intro.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>La guía no tacha los pasos que ya he hecho</summary>
+    <p>El planner ve tu ciudad a través del juego. Pulsa <kbd>F5</kbd> en la ventana del juego y espera a que cargue.
+      Comprueba también que el juego tiene abierto el <strong>mismo mundo</strong> que la ciudad del plan.</p>
+  </details>
+
+  <details>
+    <summary>«Este cálculo ya no se puede aplicar»</summary>
+    <p>Tu ciudad ha cambiado desde el cálculo, o el cálculo es de una versión anterior del planner, y seguirlo dejaría
+      la ciudad en una situación imposible (por ejemplo, sin población). Pulsa <em>Leer la ciudad y calcular de nuevo</em>.</p>
+  </details>
+
+  <details>
+    <summary>Tengo varias ciudades o juego en varios mundos</summary>
+    <p>Cada ciudad aparece en <em>Tus ciudades</em>, abajo del todo. Para añadir otra, abre ese mundo en el juego y
+      deja que el planner la lea. Calcula una ciudad cada vez; mientras una calcula, puedes seguir la guía de otra.</p>
+  </details>
+
+  <details>
+    <summary>El ordenador va lento mientras calcula</summary>
+    <p>Es normal: el cálculo usa todos los núcleos del procesador. Si necesitas el ordenador para otra cosa, pulsa
+      <em>Parar</em> y sigue luego. También puedes dejarlo calculando por la noche.</p>
+  </details>
+
+  <details>
+    <summary>He entrado en la «Vista avanzada» por error</summary>
+    <p>Pulsa el enlace <em>Vista simple</em> de arriba. Al volver a abrir el planner, siempre arranca en la vista simple.</p>
+  </details>
+
+  <details>
+    <summary>En Linux no se abre al hacer doble clic</summary>
+    <p>Dale permiso de ejecución y ábrelo desde un terminal:</p>
+    <p><code>chmod +x planner-linux-x86_64</code><br><code>./planner-linux-x86_64</code></p>
+  </details>
+</section>
+
+<section id="datos">
+  <h2>Tus datos</h2>
+  <p>Todo se queda en tu ordenador. El planner no tiene servidor propio y <strong>nunca envía peticiones al servidor del
+    juego</strong>: solo escucha lo que el juego carga en su navegador y descarga los datos públicos del juego
+    (edificios, eras, aliados).</p>
+  <table>
+    <tr><th>Qué</th><th>Dónde</th></tr>
+    <tr><td>Tus ciudades, cálculos y planes</td><td>Windows: <code>%LOCALAPPDATA%\foe-planner</code><br>Linux: <code>~/.local/share/foe-planner</code></td></tr>
+    <tr><td>Perfil del navegador del planner (tu sesión del juego)</td><td>Windows: <code>%LOCALAPPDATA%\chrome-foe-planner</code><br>Linux: <code>~/.config/chrome-foe-planner</code></td></tr>
+    <tr><td>Datos del juego descargados (se pueden borrar)</td><td>Windows: <code>%LOCALAPPDATA%\foe-planner\cache</code><br>Linux: <code>~/.cache/foe-planner</code></td></tr>
+  </table>
+  <p class="nota">El navegador del planner usa un perfil aparte: no toca tu navegador de siempre, ni sus contraseñas ni
+    su historial.</p>
+</section>
+
+<section id="actualizar">
+  <h2>Actualizar</h2>
+  <ol>
+    <li>Cierra el planner (la ventana negra) y su navegador.</li>
+    <li>Descarga la versión nueva con el botón de arriba y sustituye el archivo anterior.</li>
+    <li>Ábrelo como siempre. Tus ciudades y cálculos se conservan: no se guardan en el programa, sino en la carpeta de datos.</li>
+  </ol>
+  <p class="nota">Las novedades de cada versión están en <a href="https://github.com/onosenday/planner-descargas/releases">la lista de versiones</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="ancho">
+    Herramienta no oficial, hecha por un jugador. No está relacionada con InnoGames ni la respaldan. Forge of Empires
+    es una marca de InnoGames GmbH.
+  </div>
+</footer>
+
+</body>
+</html>

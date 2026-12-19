@@ -159,6 +159,7 @@
 
 <nav class="indice" aria-label="Contenido">
   <ul>
+    <li><a href="#novedades">Novedades</a></li>
     <li><a href="#que-hace">Qué hace</a></li>
     <li><a href="#antes">Antes de empezar</a></li>
     <li><a href="#paso-a-paso">Paso a paso</a></li>
@@ -170,6 +171,29 @@
 </nav>
 
 <main class="ancho">
+
+<section id="novedades">
+  <h2>Novedades de la versión 0.2.0</h2>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>La guía en PDF</h3><p>En <em>Tu plan</em>, el botón <em>Descargar en PDF</em> guarda la
+      guía entera para imprimirla o seguirla en papel: el resumen de mejoras y un índice en la portada, la ciudad al
+      terminar y cada fase con sus pasos y sus planos. Las casillas de los pasos se marcan en el propio PDF (con Edge,
+      Chrome, Firefox o Adobe Reader). Si vuelves a descargarlo, sale con lo que ya has hecho marcado.</p></div>
+    <div class="tarjeta"><h3>Resumen de mejoras</h3><p>La primera pestaña de la guía enseña cada bono (generales, CdB,
+      expedición e IC), los FP, los bienes y la población: lo que tienes hoy, lo que mejora y el total al terminar.</p></div>
+    <div class="tarjeta"><h3>Kits de almacenamiento</h3><p>El plan ya no pide almacenar más edificios de los kits que
+      tienes, contando los que puedes montar con fragmentos. La guía dice cuántos gasta, cuántos tienes y si alguno sale
+      de fragmentos.</p></div>
+    <div class="tarjeta"><h3>Recolocar sin sorpresas</h3><p>La guía ya no pide mover un edificio a un sitio ocupado: si
+      hay que apartar otro, es un paso propio. Y ningún edificio se queda sin calle (se reiniciaría): las calles que
+      faltan se construyen antes de la grúa y las que sobran se eliminan después.</p></div>
+    <div class="tarjeta"><h3>Calles de un arrastre</h3><p>Las calles nuevas se ponen en tramos rectos o en L, arrastrando
+      desde el punto blanco del plano, en lugar de casilla a casilla.</p></div>
+  </div>
+  <div class="aviso"><strong>Si tenías un plan calculado</strong>, vuelve a calcular la ciudad con esta versión
+    (<em>Leer la ciudad y calcular de nuevo</em>): un plan antiguo que pida más kits de almacenamiento de los que tienes
+    no se puede aplicar.</div>
+</section>
 
 <section id="que-hace">
   <h2>Qué hace</h2>
@@ -268,10 +292,11 @@
   <h2>La guía</h2>
   <p>El plan va por fases, siempre en este orden:</p>
   <div class="tarjetas">
-    <div class="tarjeta"><h3>1. Almacenar</h3><p>Guarda en el inventario lo que sale de la ciudad. Cada paso gasta un
-      kit de almacenamiento, y la guía te dice cuántos te quedan.</p></div>
-    <div class="tarjeta"><h3>2. Recolocar</h3><p>En el <em>modo reconstrucción</em> del juego, mueve lo que cambia de
-      sitio. Los Grandes edificios se mueven siempre así.</p></div>
+    <div class="tarjeta"><h3>1. Almacenar</h3><p>Guarda en el almacén lo que sale de la ciudad: el plan no lo vuelve a
+      poner. Cada paso gasta un kit de almacenamiento, y la guía te dice cuántos tienes y si alguno sale de fragmentos.</p></div>
+    <div class="tarjeta"><h3>2. Recolocar</h3><p>Antes de la grúa, construye las calles que faltan. En el <em>modo
+      reconstrucción</em> (la grúa), mueve lo que cambia de sitio, también los Grandes edificios, y pon las calles de la
+      bandeja. Después, elimina las calles que sobran.</p></div>
     <div class="tarjeta"><h3>3. Poner y mejorar</h3><p>Pon los edificios nuevos, sube de nivel lo que toque y usa los kits
       de era (Una más, renovación).</p></div>
     <div class="tarjeta"><h3>4. Aliados</h3><p>Asigna cada aliado al edificio que indica la guía.</p></div>
@@ -283,6 +308,8 @@
   </figure>
   <div class="aviso verde"><strong>Consejo.</strong> Si cierras el planner o el juego a mitad del plan, no pasa nada:
     vuelve a abrirlo, pulsa <kbd>F5</kbd> en el juego y la guía sigue donde lo dejaste.</div>
+  <p>¿Prefieres el papel? <em>Descargar en PDF</em>, en <em>Tu plan</em>, guarda la guía entera con casillas que se
+    marcan en el propio PDF.</p>
 </section>
 
 <section id="problemas">
@@ -309,6 +336,13 @@
       <li>Si sigue igual, pulsa <em>Abrir el navegador</em> en la página, o copia el comando que aparece debajo, pégalo
         en una ventana de comandos y pulsa Intro.</li>
     </ol>
+  </details>
+
+  <details>
+    <summary>Google dice «No se ha podido iniciar sesión»</summary>
+    <p>Google no deja iniciar sesión en el navegador del planner tal como lo abre. Pulsa <em>Entrar con Google</em> en
+      la página: el planner lo vuelve a abrir en modo normal, entras en el juego con tu cuenta y pulsas <em>Ya he
+      entrado</em>. Solo hace falta una vez; luego el navegador del planner recuerda tu sesión.</p>
   </details>
 
   <details>
